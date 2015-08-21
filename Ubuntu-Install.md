@@ -22,11 +22,17 @@ Now we need to configure `Plex Remote Transcoder` via `prt`
 sudo prt install
 ```
 
-You will be prompted for the IP address of the `master` node.  In this example, it is `192.168.0.2`.  Behind the scenes this command will rename the original `Plex New Transcoder` to `plex_trancoder` and install a new `Plex New Transcoder` provided by `Plex Remote Transcoder`.
-
-Now we need to tell the `master` about the transcode `slave`.  We can do this via the following command
+You will be prompted for the IP address of the `master` node.  In this example, it is `192.168.0.2`.  Behind the scenes this command will rename the original `Plex New Transcoder` to `plex_trancoder` and install a new `Plex New Transcoder` provided by `Plex Remote Transcoder`.  Currently this is a bit of a pain because we need to `sudo` in order to make changes to the `PMS` binaries, but the configuration file needs to be created for the `plex` user.  To fix this, just do
 
 ```
+sudo mv ~/.prt.conf /var/lib/plexmediaserver/
+sudo chown plex:plex /var/lib/plexmediaserver/.prt.conf
+```
+
+Now we need to tell the `master` about the transcode `slave`.  We need to do this as the `plex` user, which can be accomplished via the following command
+
+```
+sudo su plex
 prt add_host
 ```
 
@@ -144,4 +150,3 @@ sudo mount -a
 ```
 
 If you do `ls /*/lib/plexmediaserver` you should see files listed--these are being shared to the `slave` by the `master` and everything is working as it should.
-
