@@ -4,7 +4,7 @@ This is a collection of idea for improvements and additional features.  Feel fre
 
 ## Load Balancing
 
-Currently, there is no load balancing.  You can add more than one transcode `slave`, but currently only one of them is used.  Real-time load-based balancing has been added in the current development version.  Here is a screenshot showing a `PMS` `master` node (top) and two transcoder `slave` nodes.  There are two transcode (encode) jobs running which have automatically been balanced across the two transcode `slave` nodes.  Notice the load difference between the `master` and the two `slave`s.
+Currently, there is no load balancing.  You can add more than one transcode `slave`, but currently only one of them is used.  However, real-time load-based balancing has been added in the development version and is currently being tested.  Here is a screenshot showing a `PMS` `master` node (top) and two transcoder `slave` nodes.  There are two transcode (encode) jobs running which have automatically been balanced across the two transcode `slave` nodes.  Notice the load difference between the `master` and the two `slave`s.
 
 ![load-based load balancing](http://wnielson.github.io/images/Plex%20Remote%20Transcoder%20-%20Load%20Balance.png)
 
