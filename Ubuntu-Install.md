@@ -134,7 +134,7 @@ We need to tell the `slave` how to mount the network shares that we've exposed o
 192.168.0.2:/mnt/media /mnt/media nfs defaults 0 0
 ```
 
-Make sure that these paths exists
+Notice that we've pointed to mounts to the `master` at `192.168.0.2`.  Also, make sure that these paths exists
 
 ```
 sudo mkdir -p /var/lib/plexmediaserver
