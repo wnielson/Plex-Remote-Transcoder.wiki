@@ -178,3 +178,7 @@ ssh plex@192.168.0.3
 ```
 
 It should say something along the lines of "the authenticity of host can't be established", just type "yes" and continue.  If everything went as planned, you should now be logged into the `slave` without having supplied a password!
+
+## All Done
+
+That's it!  You should now be able to fire up a video and watch it being transcoded on the `slave` instead of the master.
