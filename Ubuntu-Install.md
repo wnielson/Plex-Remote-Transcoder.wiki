@@ -4,6 +4,8 @@ This is a guide to get `Plex Remote Transcoder` setup on two Ubuntu machines.  T
 
 ## Configure the Master Node
 
+### Install Plex Remote Transcoder
+
 First off, let's install `Plex Remote Transcoder`:
 
 ```
@@ -35,3 +37,35 @@ Host: 192.168.0.3
 Port: 22
 User: plex
 ```
+
+That does it for `Plex Remote Transcoder`.
+
+### Configure Network Shares
+
+The `slave` nodes must be able to access certain directories contained on the `master` node.  The easiest way to go about doing this is by sharing the directories over the network.  In our case, we're going to use NFS, but if you are more comfortable with a different protocol the approach should be similar.
+
+If your `master` node doesn't have NFS installed, you can do so via
+
+```
+sudo apt-get install nfs-kernel-server
+```
+
+Once that is complete, you will have a new file names `/etc/exports` which defines the network shares.  For `Plex Remote Transcoder` to work, we need to share three things
+
+  1.  The Plex configuration directory
+  2.  The temporary Plex transcoder directory
+  3.  Every directory that `PMS` looks for media in
+
+
+The first directory is `/var/lib/plexmediaserver`.  The second directory can be found/changed via Plex's web interface. Log in, go to settings, select your server, click "Show Advanced", click on "Transcoder" and the path will be under "Transcoder temporary directory".  In this example, I've set this to `/opt/plex/tmp`.  Finally, for this example we are assuming that all media is contained in `/mnt/media`.
+
+With these paths in mind, we can now create the network shares.  Open `/etc/exports` with your favorite editor (make sure to do so as `sudo`) and add the following:
+
+```
+/var/lib/plexmediaserver 192.168.0.3(ro,sync,no_subtree_check)
+/opt/plex/tmp 192.168.0.3(rw,sync,no_subtree_check)
+/mnt/media 192.168.0.3(ro,sync,no_subtree_check)
+```
+
+In these shares we explicitly told NFS to only share these with the `slave` (IP address `192.168.0.3`).  Additionally, the temporary transcoder directory, `/opt/plex/tmp`, **must be exported read-write** (hence the `rw` option).  The other directories are simply exported as read-only (`ro`).
+
