@@ -59,6 +59,8 @@ Once that is complete, you will have a new file names `/etc/exports` which defin
 
 The first directory is `/var/lib/plexmediaserver` and the second is `/usr/lib/plexmediaserver`.  The third directory can be found/changed via Plex's web interface. Log in, go to settings, select your server, click "Show Advanced", click on "Transcoder" and the path will be under "Transcoder temporary directory".  In this example, I've set this to `/opt/plex/tmp`.  Finally, for this example we are assuming that all media is contained in `/mnt/media`.
 
+If you also decide to use `/opt/plex/tmp` (or something similar) make sure the directory exists (`sudo mkdir -p /opt/plex/tmp`) and that it is writable (`sudo chown -R plex:plex /opt/plex`).
+
 With these paths in mind, we can now create the network shares.  Open `/etc/exports` with your favorite editor (make sure to do so as `sudo`) and add the following:
 
 ```
