@@ -53,19 +53,44 @@ sudo apt-get install nfs-kernel-server
 Once that is complete, you will have a new file names `/etc/exports` which defines the network shares.  For `Plex Remote Transcoder` to work, we need to share three things
 
   1.  The Plex configuration directory
-  2.  The temporary Plex transcoder directory
-  3.  Every directory that `PMS` looks for media in
+  2.  The Plex binaries directory
+  3.  The temporary Plex transcoder directory
+  4.  Every directory that `PMS` looks for media in
 
-
-The first directory is `/var/lib/plexmediaserver`.  The second directory can be found/changed via Plex's web interface. Log in, go to settings, select your server, click "Show Advanced", click on "Transcoder" and the path will be under "Transcoder temporary directory".  In this example, I've set this to `/opt/plex/tmp`.  Finally, for this example we are assuming that all media is contained in `/mnt/media`.
+The first directory is `/var/lib/plexmediaserver` and the second is `/usr/lib/plexmediaserver`.  The third directory can be found/changed via Plex's web interface. Log in, go to settings, select your server, click "Show Advanced", click on "Transcoder" and the path will be under "Transcoder temporary directory".  In this example, I've set this to `/opt/plex/tmp`.  Finally, for this example we are assuming that all media is contained in `/mnt/media`.
 
 With these paths in mind, we can now create the network shares.  Open `/etc/exports` with your favorite editor (make sure to do so as `sudo`) and add the following:
 
 ```
 /var/lib/plexmediaserver 192.168.0.3(ro,sync,no_subtree_check)
+/usr/lib/plexmediaserver 192.168.0.3(ro,sync,no_subtree_check)
 /opt/plex/tmp 192.168.0.3(rw,sync,no_subtree_check)
 /mnt/media 192.168.0.3(ro,sync,no_subtree_check)
 ```
 
 In these shares we explicitly told NFS to only share these with the `slave` (IP address `192.168.0.3`).  Additionally, the temporary transcoder directory, `/opt/plex/tmp`, **must be exported read-write** (hence the `rw` option).  The other directories are simply exported as read-only (`ro`).
 
+## Configure the Slave Node
+
+### Install Plex Remote Transcoder
+
+Now it is time to configure the `slave` node.  Like on the `master`, lets start by installed `Plex Remote Transcoder`
+
+```
+git clone https://github.com/wnielson/Plex-Remote-Transcoder.git
+cd Plex-Remote-Transcoder
+sudo python setup.py install
+```
+
+Again, installing `git` and `python-setuptools` as needed via `apt-get`.  However, there is no need to run `prt install` on the `slave`.
+
+### Configure Network Shares
+
+We need to tell the `slave` how to mount the network shares that we've exposed on the `master`.  Open up `/etc/fstab` with and editor, as `sudo`, and add the following:
+
+```
+192.168.0.2:/var/lib/plexmediaserver /var/lib/plexmediaserver nfs defaults 0 0
+192.168.0.2:/usr/lib/plexmediaserver /usr/lib/plexmediaserver  nfs defaults 0 0
+192.168.0.2:/opt/plex/tmp /opt/plex/tmp  nfs defaults 0 0
+192.168.0.2:/mnt/media /mnt/media nfs defaults 0 0
+```
