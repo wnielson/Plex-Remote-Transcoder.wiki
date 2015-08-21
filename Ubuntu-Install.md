@@ -92,6 +92,31 @@ sudo python setup.py install
 
 Again, installing `git` and `python-setuptools` as needed via `apt-get`.  However, there is no need to run `prt install` on the `slave`.
 
+### Add Plex User
+
+To make permissions issues easier, it is convenient to have the "same" `plex` user on the `slave` as is on the `master`.  The easiest way to go about doing this is to create a new `plex` user on the `slave` and give it the same UID and GID as the `plex` user on the `master`.  To do this, execute the following **on the `master`**
+
+```
+id plex
+```
+
+which should return something like
+
+```
+uid=105(plex) gid=112(plex) groups=112(plex)
+```
+
+Your numbers may be different.
+
+Now, back on the `slave`
+
+```
+sudo addgroup --system --gid 112 plex
+sudo adduser --system --uid 105 --gid 112 plex
+```
+
+Now if we do `id plex` on the `slave`, we should get the same output as on the `master`.
+
 ### Configure Network Shares
 
 We need to tell the `slave` how to mount the network shares that we've exposed on the `master`.  Open up `/etc/fstab` with and editor, as `sudo`, and add the following:
@@ -119,3 +144,4 @@ sudo mount -a
 ```
 
 If you do `ls /*/lib/plexmediaserver` you should see files listed--these are being shared to the `slave` by the `master` and everything is working as it should.
+
