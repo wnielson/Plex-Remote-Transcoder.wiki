@@ -1,5 +1,7 @@
 # Improvements & Additional Features
 
+This is a collection of idea for improvements and additional features.  Feel free to contribute.
+
 ## Load Balancing
 
 Currently, there is no load balancing.  You can add more than one transcode `slave`, but only one of them is used.  Possible load balancing options include:
