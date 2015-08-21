@@ -55,6 +55,16 @@ to
 
 The requested file can then be streamed directly from the `master` to the `slave` without having to deal with network shares for the media files.
 
+**Update**
+
+It looks like the `/status/sessions` page is not updated until **after** the transcoder has started running, therefore this method will not work as outlined above.  Another idea is to extract the session ID and then parse the `Plex Media Server.log` file and look for the `/video/:/transcode/universal/start.m3u8` entry corresponding to the session ID.  An example log entry looks like:
+
+```
+Aug 21, 2015 15:18:18 [0x7fa125fff700] DEBUG - Completed: [192.168.0.21:50431] GET /video/:/transcode/universal/start.m3u8?path=http%3A%2F%2F127.0.0.1%3A32400%2Flibrary%2Fmetadata%2F4&mediaIndex=0&partIndex=0&protocol=hls&offset=0&fastSeek=1&directPlay=0&directStream=1&subtitleSize=100&audioBoost=100&maxVideoBitrate=2000&videoQuality=60&videoResolution=1280x720&session=ceocxymly7d&subtitles=burn&Accept-Language=en (4 live) GZIP 8ms 492 bytes 200
+```
+
+where, in the example, the session ID is `ceocxymly7d` and the URL can be retrieved by loading the XML at `http://127.0.0.1:32400/library/metadata/4` and finding the item corresponding to `mediaIndex=0` and `partIndex=0`.
+
 ## Bandwidth Limiting
 
 There isn't currently anyway to limit the maximum bitrate that a client can request.  If you are sharing with many users, or are hosting on a platform where bandwidth is limited, this can become a serious issue.  Since `Plex Remote Transcoder` is already intercepting the transcode request, it would be possible to modify the command and introduce the proper flags to limit the maximum bitrate.
