@@ -15,3 +15,35 @@ If each host has a maximum number of "transcode slots" available, we can send tr
 ### Real-Time Load-Based Balancing
 
 Before deciding which host to delegate a transcode request to, we first check the current (and historical) load for `slave` and pick the one with the lowest load.  This should lead to better utilization of each transcode `slave`.
+
+
+## File Path Remapping
+
+Each transcode request includes a path to the file that is to be transcoded.  Technically, this is done via the `-i "/path/to/video.mkv"` flag sent to the transcoder.  This requires that each media path on the `master` be exported via a network-share to each `slave`.  This results in increased complexity of transcode `slave` configurations.  If a new path is added to the `master` then every `slave` must also be updated to have access to that directory.
+
+One way to get around this issue is to remap the file path to a `PMS` HTTP URL.  We can easily do this by parsing the `-progressurl` flag sent to the transcoder, extract the session ID and then query the `master` via the `/status/sessions` URL where we can get the HTTP URL to the file.
+
+For example, consider the flag passed to the transcoder
+```
+-progressurl http://127.0.0.1:32400/video/:/transcode/session/3yk96eap8cp/progress
+```
+
+The session ID is `3yk96eap8cp`.  Before delegating a transcode request to a `slave`, on the `master` we can query `http://127.0.0.1:32400/status/sessions`, parse the XML, looking for the session ID `3yk96eap8cp`, and get a URL like
+
+```
+http://127.0.0.1:32400/library/parts/18392/file.mkv
+```
+
+We can then swap the input from
+
+```
+-i "/path/to/video.mkv"
+```
+
+to
+
+```
+-i "http://127.0.0.1:32400/library/parts/18392/file.mkv"
+```
+
+The requested file can then be streamed directly from the `master` to the `slave` without having to deal with network shares for the media files.
