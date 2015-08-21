@@ -54,3 +54,9 @@ to
 ```
 
 The requested file can then be streamed directly from the `master` to the `slave` without having to deal with network shares for the media files.
+
+## Bandwidth Limiting
+
+There isn't currently anyway to limit the maximum bitrate that a client can request.  If you are sharing with many users, or are hosting on a platform where bandwidth is limited, this can become a serious issue.  Since `Plex Remote Transcoder` is already intercepting the transcode request, it would be possible to modify the command and introduce the proper flags to limit the maximum bitrate.
+
+Additionally, bitrate limitations could be imposed as a per-user restriction by taking into account the current session and the associated user.
