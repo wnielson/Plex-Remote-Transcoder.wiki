@@ -177,4 +177,4 @@ Now try connecting to the `slave`
 ssh plex@192.168.0.3
 ```
 
-It should say something about the authenticity of host can't be established, just type "yes" and continue.  If everything went as planned, you should now be logged into the `slave` without having supplied a password!
+It should say something along the lines of "the authenticity of host can't be established", just type "yes" and continue.  If everything went as planned, you should now be logged into the `slave` without having supplied a password!
