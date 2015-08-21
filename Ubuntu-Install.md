@@ -72,6 +72,12 @@ With these paths in mind, we can now create the network shares.  Open `/etc/expo
 
 In these shares we explicitly told NFS to only share these with the `slave` (IP address `192.168.0.3`).  Additionally, the temporary transcoder directory, `/opt/plex/tmp`, **must be exported read-write** (hence the `rw` option).  The other directories are simply exported as read-only (`ro`).
 
+After you've added this to `/etc/exports`, make sure to restart the NFS daemon
+
+```
+sudo service nfs-kernel-server restart
+```
+
 ## Configure the Slave Node
 
 ### Install Plex Remote Transcoder
@@ -96,3 +102,20 @@ We need to tell the `slave` how to mount the network shares that we've exposed o
 192.168.0.2:/opt/plex/tmp /opt/plex/tmp  nfs defaults 0 0
 192.168.0.2:/mnt/media /mnt/media nfs defaults 0 0
 ```
+
+Make sure that these paths exists
+
+```
+sudo mkdir -p /var/lib/plexmediaserver
+sudo mkdir -p /usr/lib/plexmediaserver
+sudo mkdir -p /opt/plex/tmp
+sudo mkdir -p /mnt/media
+```
+
+and that NFS is installed (`sudo apt-get install nfs-kernel-server`).  Now we can mount the shares
+
+```
+sudo mount -a
+```
+
+If you do `ls /*/lib/plexmediaserver` you should see files listed--these are being shared to the `slave` by the `master` and everything is working as it should.
