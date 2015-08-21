@@ -117,8 +117,8 @@ Your numbers may be different.
 Now, back on the `slave`
 
 ```
-sudo addgroup --system --gid 112 plex
-sudo adduser --system --uid 105 --gid 112 plex
+sudo addgroup --gid 112 plex
+sudo adduser --uid 105 --gid 112 plex --home /var/lib/plexmediaserver --no-create-home
 ```
 
 Now if we do `id plex` on the `slave`, we should get the same output as on the `master`.
@@ -150,3 +150,31 @@ sudo mount -a
 ```
 
 If you do `ls /*/lib/plexmediaserver` you should see files listed--these are being shared to the `slave` by the `master` and everything is working as it should.
+
+
+## Enable Key-Based Authentication
+
+In order for this all to work the `plex` user on the `master` must be able to login to the `slave` without a password.  The secure way to do this is via key-based authentication.
+
+On the `master`, change to the `plex` user and generate a key
+
+```
+sudo su plex
+ssh-keygen
+```
+
+Accept the defaults and when prompted **don't add a password**, just hit "return".  Now we need to copy that key from the `master` to the `slave`.
+
+To install the key, do
+
+```
+cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+```
+
+Now try connecting to the `slave`
+
+```
+ssh plex@192.168.0.3
+```
+
+It should say something about the authenticity of host can't be established, just type "yes" and continue.  If everything went as planned, you should now be logged into the `slave` without having supplied a password!
