@@ -18,7 +18,7 @@ sudo python setup.py install
 
 You may need to install `git` (`sudo apt-get install git`) and `setuptools` (`sudo apt-get install python-setuptools`) if you don't already have them installed.
 
-Now we need to configure `Plex Remote Transcoder` via `prt`
+Now we need to configure `Plex Remote Transcoder` via the `prt` command that was installed in the previous step
 
 ```
 sudo prt install
@@ -30,6 +30,8 @@ You will be prompted for the IP address of the `master` node.  In this example, 
 sudo mv ~/.prt.conf /var/lib/plexmediaserver/
 sudo chown plex:plex /var/lib/plexmediaserver/.prt.conf
 ```
+
+which will move the configuration file into the `plex` user's home directory and update its permissions.
 
 Now we need to tell the `master` about the transcode `slave`.  We need to do this as the `plex` user, which can be accomplished via the following command
 
@@ -116,7 +118,7 @@ uid=105(plex) gid=112(plex) groups=112(plex)
 
 Your numbers may be different, so write them down.
 
-Now, back on the `slave`
+Now, back on the `slave` we can create the new `plex` user
 
 ```
 sudo addgroup --gid 112 plex
@@ -185,4 +187,4 @@ It should say something along the lines of "the authenticity of host can't be es
 
 ## All Done
 
-That's it!  You should now be able to fire up a video and watch it being transcoded on the `slave` instead of the master.
+That's it!  You should now be able to fire up a video and watch it being transcoded on the `slave` instead of the `master`.
