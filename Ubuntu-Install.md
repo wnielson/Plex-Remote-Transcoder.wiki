@@ -1,10 +1,8 @@
 # Ubuntu Install
 
-This is a guide to get `Plex Remote Transcoder` setup on two Ubuntu machines--a `master` and a transcode `slave`.  The first machine will be the `master` node with IP address `192.168.0.2` and the transcode `slave` node with IP address `192.168.0.3`.  This guide assumes that you have already installed the `Plex Media Server` (`PMS`) `.deb` package on the `master`.  The `slave` should be a vanilla install of Ubuntu Server 14.04.  A good way to test this out if you don't have access to multiple machines is to simply use something like [VirtualBox](https://www.virtualbox.org/wiki/Downloads).
+This is a guide to get `Plex Remote Transcoder` setup on two Ubuntu machines--a `master` and a transcode `slave`.  The first machine will be the `master` node with IP address `192.168.0.2` and the transcode `slave` node with IP address `192.168.0.3`.  This guide assumes that you have already installed the `Plex Media Server` (`PMS`) `.deb` package on the `master` (directions can be found [here](https://support.plex.tv/hc/en-us/articles/200288586) if needed).  The `slave` should be a vanilla install of Ubuntu Server 14.04.  A good way to follow along if you don't have access to multiple machines is to simply create a few virtual machines, using something like [VirtualBox](https://www.virtualbox.org/wiki/Downloads) (take a look at [this tutorial](http://askubuntu.com/a/153098) for a quick way to get started).
 
-When I created this guide I installed two fresh copies of Ubuntu 14.04 via VirtualBox.  On the `master` I installed the newest copy of `Plex Media Server` (`PMS`), which at the time of writing is version `2.4.18`.
-
-Let's get started.
+For this guide, we've installed Ubuntu 14.04 on two virtual machines using VirtualBox.  On the `master` we've installed the latest copy of `Plex Media Server` (`PMS`), which at the time of writing is version `2.4.18`.
 
 ## Configure the Master Node
 
@@ -60,7 +58,7 @@ If your `master` node doesn't have NFS installed, you can do so via
 sudo apt-get install nfs-kernel-server
 ```
 
-Once that is complete, you will have a new file names `/etc/exports` which defines the network shares.  For `Plex Remote Transcoder` to work, we need to share three things
+Once that is complete, you will have a new file named `/etc/exports` which defines the network shares.  For `Plex Remote Transcoder` to work, we need to share four things
 
   1.  The Plex configuration directory
   2.  The Plex binaries directory
@@ -82,7 +80,7 @@ With these paths in mind, we can now create the network shares.  Open `/etc/expo
 
 In these shares we explicitly told NFS to only share these with the `slave` (IP address `192.168.0.3`).  Additionally, the temporary transcoder directory, `/opt/plex/tmp`, **must be exported read-write** (hence the `rw` option).  The other directories are simply exported as read-only (`ro`).
 
-After you've added this to `/etc/exports`, make sure to restart the NFS daemon
+After you've added this to `/etc/exports`, make sure to restart the NFS daemon so that the changes can take effect.
 
 ```
 sudo service nfs-kernel-server restart
@@ -92,7 +90,7 @@ sudo service nfs-kernel-server restart
 
 ### Install Plex Remote Transcoder
 
-Now it is time to configure the `slave` node.  Like on the `master`, lets start by installed `Plex Remote Transcoder`
+Now it is time to configure the `slave` node.  Like on the `master`, lets start by installing `Plex Remote Transcoder`
 
 ```
 git clone https://github.com/wnielson/Plex-Remote-Transcoder.git
@@ -100,11 +98,11 @@ cd Plex-Remote-Transcoder
 sudo python setup.py install
 ```
 
-Again, installing `git` and `python-setuptools` as needed via `apt-get`.  However, there is no need to run `prt install` on the `slave`.
+Again, install `git` and `python-setuptools` as needed via `apt-get`.  However, there is no need to run `prt install` on the `slave`.
 
 ### Add Plex User
 
-To make permissions issues easier, it is convenient to have the "same" `plex` user on the `slave` as is on the `master`.  The easiest way to go about doing this is to create a new `plex` user on the `slave` and give it the same UID and GID as the `plex` user on the `master`.  To do this, execute the following **on the `master`**
+To make permissions issues easier, it is convenient to have the same `plex` user on the `slave` as is on the `master`.  The easiest way to go about doing this is to create a new `plex` user on the `slave` and give it the same UID and GID as the `plex` user on the `master`.  To do this, execute the following **on the `master`**
 
 ```
 id plex
@@ -116,7 +114,7 @@ which should return something like
 uid=105(plex) gid=112(plex) groups=112(plex)
 ```
 
-Your numbers may be different.
+Your numbers may be different, so write them down.
 
 Now, back on the `slave`
 
