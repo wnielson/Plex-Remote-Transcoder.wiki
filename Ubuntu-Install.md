@@ -123,6 +123,8 @@ sudo addgroup --gid 112 plex
 sudo adduser --uid 105 --gid 112 plex --home /var/lib/plexmediaserver --no-create-home
 ```
 
+Make sure to use the UID and GID that you wrote down in the previous step.
+
 Now if we do `id plex` on the `slave`, we should get the same output as on the `master`.
 
 ### Configure Network Shares
