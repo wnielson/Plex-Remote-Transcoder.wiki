@@ -64,6 +64,10 @@ Aug 21, 2015 15:18:18 [0x7fa125fff700] DEBUG - Completed: [192.168.0.21:50431] G
 
 where, in the example, the session ID is `ceocxymly7d` and the URL can be retrieved by loading the XML at `http://127.0.0.1:32400/library/metadata/4` and finding the item corresponding to `mediaIndex=0` and `partIndex=0`.
 
+### Mange software updates
+
+A easy way to update server software. For example create a .deb package and host a ppa so users can update from the terminal. When creating a .deb (or other types of files for other distros) package this is also a esay way too install the software
+
 ## Bandwidth Limiting
 
 There isn't currently anyway to limit the maximum bitrate that a client can request.  If you are sharing with many users, or are hosting on a platform where bandwidth is limited, this can become a serious issue.  Since `Plex Remote Transcoder` is already intercepting the transcode request, it would be possible to modify the command and introduce the proper flags to limit the maximum bitrate.
