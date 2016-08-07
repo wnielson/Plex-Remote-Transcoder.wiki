@@ -188,3 +188,14 @@ It should say something along the lines of "the authenticity of host can't be es
 ## All Done
 
 That's it!  You should now be able to fire up a video and watch it being transcoded on the `slave` instead of the `master`.
+
+
+## Uninstall
+
+To uninstall `PRT`, you have a couple of options but the easiest is to simply (re)install the original `PMS` `dpkg`:
+
+```
+sudo dpkg -i plexmediaserver_0.9.16.6.1993-5089475_amd64.deb
+```
+
+Now your Plex install should be back to normal.
