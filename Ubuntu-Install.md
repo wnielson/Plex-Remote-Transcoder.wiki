@@ -75,8 +75,10 @@ With these paths in mind, we can now create the network shares.  Open `/etc/expo
 /var/lib/plexmediaserver 192.168.0.3(ro,sync,no_subtree_check)
 /usr/lib/plexmediaserver 192.168.0.3(ro,sync,no_subtree_check)
 /opt/plex/tmp 192.168.0.3(rw,sync,no_subtree_check)
-/mnt/media 192.168.0.3(ro,sync,no_subtree_check)
+/mnt/media 192.168.0.3(rw,sync,no_subtree_check)
 ```
+
+**NOTE** The `rw` option on `/mnt/media` is necessary if you want Plex's [media optimizer](https://support.plex.tv/hc/en-us/articles/214079318-Media-Optimizer-Overview) feature to work correctly.
 
 In these shares we explicitly told NFS to only share these with the `slave` (IP address `192.168.0.3`).  Additionally, the temporary transcoder directory, `/opt/plex/tmp`, **must be exported read-write** (hence the `rw` option).  The other directories are simply exported as read-only (`ro`).
 
