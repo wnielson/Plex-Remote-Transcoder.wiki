@@ -13,3 +13,14 @@
 
 
 ## OS X
+
+| Variable | Path |
+|----------|------|
+|`PLEX_MEDIA_SERVER_APPLICATION_SUPPORT_DIR` | |
+|`XDG_CACHE_HOME`| |
+|`PLEX_MEDIA_SERVER_HOME`| |
+|`FFMPEG_EXTERNAL_LIBS`| |
+|`HOME`| |
+|`XDG_DATA_HOME`| |
+|`PLEX_MEDIA_SERVER_TMPDIR`| |
+|`LD_LIBRARY_PATH`| |
