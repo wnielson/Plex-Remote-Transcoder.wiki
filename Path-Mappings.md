@@ -1,3 +1,5 @@
+The `Plex Media Server` uses paths for a variety of environmental variables that vary from platform to platform.  This page contains lists of these paths.  If you're running a system that isn't listed below, please add it!
+
 ## Ubuntu
 
 | Variable | Path |
