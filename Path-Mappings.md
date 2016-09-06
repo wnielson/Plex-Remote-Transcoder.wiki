@@ -3,4 +3,10 @@
 | Variable | Path |
 |----------|------|
 |`PLEX_MEDIA_SERVER_APPLICATION_SUPPORT_DIR` | `/var/lib/plexmediaserver/Library/Application Support` |
-
+|`XDG_CACHE_HOME`|`/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Cache/`|
+|`PLEX_MEDIA_SERVER_HOME`|`/usr/lib/plexmediaserver`|
+|`FFMPEG_EXTERNAL_LIBS`|`/var/lib/plexmediaserver/Library/Application Support/Plex Media Server/Codecs/6209f91-1114-linux-ubuntu-x86_64/`|
+|`HOME`|`/var/lib/plexmediaserver`|
+|`XDG_DATA_HOME`|`/usr/lib/plexmediaserver/Resources/`|
+|`PLEX_MEDIA_SERVER_TMPDIR`|`/tmp`|
+|`LD_LIBRARY_PATH`|`/usr/lib/plexmediaserver`|
