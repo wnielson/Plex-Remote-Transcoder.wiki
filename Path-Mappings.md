@@ -10,3 +10,6 @@
 |`XDG_DATA_HOME`|`/usr/lib/plexmediaserver/Resources/`|
 |`PLEX_MEDIA_SERVER_TMPDIR`|`/tmp`|
 |`LD_LIBRARY_PATH`|`/usr/lib/plexmediaserver`|
+
+
+## OS X
