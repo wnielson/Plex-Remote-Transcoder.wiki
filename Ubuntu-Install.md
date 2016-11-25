@@ -4,6 +4,8 @@ This is a guide to get `Plex Remote Transcoder` setup on two Ubuntu machines--a 
 
 For this guide, we've installed Ubuntu 14.04 on two virtual machines using VirtualBox.  On the `master` we've installed the latest copy of `Plex Media Server` (`PMS`), which at the time of writing is version `2.4.18`.
 
+***NOTE*** This works on Ubuntu 16.04 with very small changes in the steps below.  Most notably, make sure that you are using python 2.7 (not python 3).  In my case, I had to install python 2.7 with `sudo apt-get install python2.7`, as it did not ship preinstalled.  Everything else is pretty much identical.
+
 ## Configure the Master Node
 
 ### Install Plex Remote Transcoder
