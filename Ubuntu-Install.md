@@ -187,7 +187,7 @@ ssh plex@192.168.0.3
 
 It should say something along the lines of "the authenticity of host can't be established", just type "yes" and continue.  If everything went as planned, you should now be logged into the `slave` without having supplied a password!
 
-## Configure Network Auth
+### Configure Network Auth
 
 The slaves need to be able to communicate with the master `PMS` server without having to use authentication.  To set this up, go to the server settings via your browser, navigate to the 'Network' tab (make sure "Show Advanced" is on). Scroll down to "List of IP addresses and networks that are allowed without auth". In that box, put in your slave addresses or network.  In the case of this tutorial, we would need to enter `192.168.0.3`.
 
