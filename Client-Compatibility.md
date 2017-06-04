@@ -9,7 +9,7 @@ This page provides a checklist of client compatibility with `PRT` and a specific
 | iOS  | `4.12.1`      | yes      | Liviy |     |
 | PMP (Fedora)  | `1.2.2-1`      | yes      | Liviy |     |
 | PMP (Windows 10)  | `1.3.2.657`      | yes      | Liviy |     |
-| Android (mobile) | `5.10.2.354`      | unsure      | Liviy | seeing forward skipping and always goes to 20mbps, could be player or PMS/PRT |
+| Android (mobile) | `5.10.2.354`      | unsure      | Liviy | Experiencing forward skipping and always goes to 20mbps, could be player or PMS/PRT |
 
 ### General Function Issues
 |Function Name|Issue|Identified By|Notes|
