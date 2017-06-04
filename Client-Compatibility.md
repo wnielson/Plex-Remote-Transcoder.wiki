@@ -2,6 +2,7 @@ This page provides a checklist of client compatibility with `PRT` and a specific
 
 ## Plex Media Server v1.7.2
 
+### Client Testing
 |Client Name|Client Version|Working|Tested By|Notes|
 |-----------|--------------|-------|---------|-----|
 | Plex Web  | `3.7.0`      | yes      | Liviy |      |
@@ -10,6 +11,7 @@ This page provides a checklist of client compatibility with `PRT` and a specific
 | PMP (Windows 10)  | `1.3.2.657`      | yes      | Liviy |     |
 | Android (mobile) | `5.10.2.354`      | unsure      | Liviy | seeing forward skipping and always goes to 20mbps, could be player or PMS/PRT |
 
+### General Function Issues
 |Function Name|Issue|Identified By|Notes|
 |-------------|-----|-------------|-----|
 |EasyAudio|HD Audio conversion fails|Liviy|It fails due to the spacing in the path which it creates, still to test without PRT but suspect it's a PMS bug|
