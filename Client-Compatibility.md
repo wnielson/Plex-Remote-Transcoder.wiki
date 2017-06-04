@@ -9,3 +9,8 @@ This page provides a checklist of client compatibility with `PRT` and a specific
 | PMP (Fedora)  | `1.2.2-1`      | yes      | Liviy |     |
 | PMP (Windows 10)  | `1.3.2.657`      | yes      | Liviy |     |
 | Android (mobile) | `5.10.2.354`      | unsure      | Liviy | seeing forward skipping and always goes to 20mbps, could be player or PMS/PRT |
+
+|Function Name|Issue|Identified By|Notes|
+|-------------|-----|-------------|-----|
+|EasyAudio|HD Audio conversion fails|Liviy|It fails due to the spacing in the path which it creates, still to test without PRT but suspect it's a PMS bug|
+|Gracenote|Music library takes long time to scan and has lots of errors|Liviy|It eventually completes and I haven't noticed these errors before still investigating|
