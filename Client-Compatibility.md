@@ -9,7 +9,7 @@ This page provides a checklist of client compatibility with `PRT` and a specific
 | iOS  | `4.12.1`      | yes      | Liviy |     |
 | PMP (Fedora)  | `1.2.2-1`      | yes      | Liviy |     |
 | PMP (Windows 10)  | `1.3.2.657`      | yes      | Liviy |     |
-| Android (mobile) | `5.10.2.354`      | unsure      | Liviy | Experiencing forward skipping and always goes to 20mbps, could be player or PMS/PRT |
+| Android (mobile) | `5.10.2.354`      | mostly      | Liviy | Experiencing forward skipping and always goes to 20mbps, could be player or PMS/PRT |
 | PS4 Plex App  | `3.3.1/PS4 01.40`      | has seeking issues      | Liviy | On seeking the old ssh sessions stay active and slowly run up number of active threads across nodes eventuating on cpu waits even with direct play/stream |
 
 ### General Function Issues
